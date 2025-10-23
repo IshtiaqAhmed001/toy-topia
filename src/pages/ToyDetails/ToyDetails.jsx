@@ -37,9 +37,9 @@ const ToyDetails = () => {
 
   return (
     <div className="w-11/12  mx-auto py-10 space-y-10">
-      <div className="bg-primary text-white rounded-lg p-20 text-center shadow-lg">
-        <h1 className="text-5xl font-bold">{toyName}</h1>
-        <p className="text-xl mt-2">{subCategory}</p>
+      <div className="bg-primary text-white rounded-lg p-10 md:p-20 text-center shadow-lg">
+        <h1 className="text-2xl md:text-5xl font-bold">{toyName}</h1>
+        <p className="text-lg md:text-xl mt-2">{subCategory}</p>
       </div>
 
      
@@ -48,7 +48,7 @@ const ToyDetails = () => {
           <img
             src={pictureURL}
             alt={toyName}
-            className="w-full h-[500px] md:h-[500px] object-cover rounded-lg shadow-lg"
+            className="w-full h-[350px] md:h-[450px] lg:h-[500px] object-cover rounded-lg shadow-lg"
           />
         </div>
 

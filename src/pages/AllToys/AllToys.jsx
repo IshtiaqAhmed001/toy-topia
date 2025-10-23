@@ -11,7 +11,7 @@ const AllToys = () => {
         Explore Toys
       </h1>
 
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-5 my-10">
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-5 my-10">
         {toysData.map((toy) => (
           <SingleToyCard key={toy.toyId} toy={toy}></SingleToyCard>
         ))}
