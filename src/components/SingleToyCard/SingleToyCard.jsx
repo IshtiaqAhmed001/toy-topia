@@ -61,7 +61,7 @@ const SingleToyCard = ({ toy }) => {
             className="btn btn-primary btn-sm flex items-center gap-2"
           >
             <FaEye />
-            View More
+            View Details
           </Link>
         </div>
       </div>

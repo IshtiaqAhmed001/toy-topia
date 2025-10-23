@@ -9,8 +9,7 @@ import {
 const Footer = () => {
   return (
     <footer className="bg-primary text-white py-12 mt-16">
-      <div className="container mx-auto w-11/12 grid grid-cols-1 md:grid-cols-5 gap-8">
-        {/* About / Logo */}
+      <div className=" mx-auto w-11/12 grid grid-cols-1 md:grid-cols-5 gap-8">
         <div className="space-y-4 col-span-2">
           <h2 className="text-2xl font-bold">ToyTopia</h2>
           <p className="text-gray-200 w-full md:w-6/7">
@@ -20,7 +19,6 @@ const Footer = () => {
           </p>
         </div>
 
-        {/* Explore / Categories */}
         <div className="space-y-2 col-span-1">
           <h3 className="text-xl font-semibold mb-2">Explore</h3>
           <ul className="space-y-1">
@@ -47,7 +45,6 @@ const Footer = () => {
           </ul>
         </div>
 
-        {/* Customer Support */}
         <div className="space-y-2 col-span-1">
           <h3 className="text-xl font-semibold mb-2">Customer Support</h3>
           <ul className="space-y-1">
@@ -74,7 +71,6 @@ const Footer = () => {
           </ul>
         </div>
 
-        {/* Social Media */}
         <div className="space-y-2 col-span-1">
           <h3 className="text-xl font-semibold mb-2">Follow Us</h3>
           <p className="text-gray-200">

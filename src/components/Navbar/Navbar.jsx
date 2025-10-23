@@ -4,13 +4,13 @@ import { Link, NavLink } from 'react-router';
 const Navbar = () => {
 
     const links = <>
-    <li><NavLink to='/'>Home</NavLink></li>
-    <li><NavLink to='/toys'>Explore Toys</NavLink></li>
-    <li><NavLink to='/about'>About</NavLink></li>
+    <li className='hover:bg-[#422ad5] hover:rounded-md hover:text-white'><NavLink to='/'>Home</NavLink></li>
+    <li className='hover:bg-[#422ad5] hover:rounded-md hover:text-white'><NavLink to='/toys'>Explore Toys</NavLink></li>
+    <li className='hover:bg-[#422ad5] hover:rounded-md hover:text-white'><NavLink to='/about'>About</NavLink></li>
     </>
 
     return (
-      <div className="bg-base-100 shadow-sm">
+      <nav className="bg-base-100 shadow-sm">
         <div className="navbar w-11/12 mx-auto">
           <div className="navbar-start">
             <div className="dropdown">
@@ -42,7 +42,7 @@ const Navbar = () => {
               {links}
               </ul>
             </div>
-            <a className="btn btn-ghost text-xl">ToyTopia</a>
+            <a className="btn btn-ghost text-xl text-primary">ToyTopia</a>
           </div>
           <div className="navbar-center hidden lg:flex">
             <ul className="menu menu-horizontal px-1">
@@ -53,7 +53,7 @@ const Navbar = () => {
             <Link to='/auth/login' className="btn">Login</Link>
           </div>
         </div>
-      </div>
+      </nav>
     );
 };
 

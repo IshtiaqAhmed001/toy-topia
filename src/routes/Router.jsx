@@ -13,7 +13,9 @@ export const router = createBrowserRouter([
     element: <MainLayout></MainLayout>,
     children: [
       { index: true, Component: Home },
-      { path: "/toys", Component: AllToys },
+      { path: "/toys", 
+        loader:()=>fetch('/toysData.json'),
+        Component: AllToys },
       { path: "/toys/:id", 
         loader:()=>fetch('/toysData.json'),
         element: <ToyDetails></ToyDetails> },

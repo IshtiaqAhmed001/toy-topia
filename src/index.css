@@ -5,3 +5,9 @@
 body{
    font-family: "Fredoka", sans-serif; 
 }
+
+.active{
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    text-decoration-color: #422ad5;
+}
