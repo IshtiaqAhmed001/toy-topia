@@ -5,11 +5,17 @@ import Footer from '../../components/Footer/Footer';
 
 const MainLayout = () => {
     return (
-        <>
-            <Navbar></Navbar>
-            <Outlet></Outlet>
-        <Footer></Footer>
-        </>
+      <>
+        <header>
+          <Navbar></Navbar>
+        </header>
+        <main>
+          <Outlet></Outlet>
+        </main>
+        <footer>
+          <Footer></Footer>
+        </footer>
+      </>
     );
 };
 
