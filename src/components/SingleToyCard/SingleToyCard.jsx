@@ -1,8 +1,10 @@
 import React from "react";
 import { FaStar, FaDollarSign, FaBoxOpen, FaEye } from "react-icons/fa";
+import { Link } from "react-router";
 
 const SingleToyCard = ({ toy }) => {
   const {
+    toyId,
     toyName,
     pictureURL,
     price,
@@ -12,7 +14,7 @@ const SingleToyCard = ({ toy }) => {
     subCategory,
   } = toy;
   return (
-    <div className="card bg-base-100 shadow-xl hover:shadow-2xl transition-all duration-300 border border-gray-100">
+    <div className="card bg-base-100 shadow-xl hover:shadow-2xl transition-all duration-300 border border-gray-100 hover:cursor-pointer">
       {/* Image */}
       <figure className="px-4 pt-4">
         <img
@@ -54,10 +56,13 @@ const SingleToyCard = ({ toy }) => {
 
         {/* Button */}
         <div className="card-actions justify-end mt-4">
-          <button className="btn btn-primary btn-sm flex items-center gap-2">
+          <Link
+            to={`/toys/${toyId}`}
+            className="btn btn-primary btn-sm flex items-center gap-2"
+          >
             <FaEye />
             View More
-          </button>
+          </Link>
         </div>
       </div>
     </div>

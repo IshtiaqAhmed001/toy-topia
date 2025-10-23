@@ -5,7 +5,7 @@ const Navbar = () => {
 
     const links = <>
     <li><NavLink to='/'>Home</NavLink></li>
-    <li><NavLink to='/explore'>Explore Toys</NavLink></li>
+    <li><NavLink to='/toys'>Explore Toys</NavLink></li>
     <li><NavLink to='/about'>About</NavLink></li>
     </>
 
