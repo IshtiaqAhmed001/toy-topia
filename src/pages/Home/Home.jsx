@@ -1,12 +1,16 @@
 import React from "react";
 import Slider from "../../components/Slider/Slider";
 import PopularToys from "../../components/PopularToys/PopularToys";
+import ShopBenefits from "../../components/ShopBenefits/ShopBenefits";
+import Testimonials from "../../components/Testimonials/Testimonials";
 
 const Home = () => {
   return (
-    <div>
-     <Slider></Slider>
-     <PopularToys></PopularToys>
+    <div className="bg-gray-50">
+      <Slider></Slider>
+      <PopularToys></PopularToys>
+      <Testimonials></Testimonials>
+      <ShopBenefits></ShopBenefits>
     </div>
   );
 };
