@@ -58,7 +58,7 @@ const SingleToyCard = ({ toy }) => {
         <div className="card-actions justify-end mt-4">
           <Link
             to={`/toys/${toyId}`}
-            className="btn btn-primary btn-sm flex items-center gap-2"
+            className="btn btn-soft btn-primary btn-sm flex items-center gap-2"
           >
             <FaEye />
             View Details

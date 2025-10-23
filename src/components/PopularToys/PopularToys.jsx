@@ -1,5 +1,6 @@
 import React, { use } from "react";
 import SingleToyCard from "../SingleToyCard/SingleToyCard";
+import { Link } from "react-router";
 
 const toysDataPromise = fetch("/toysData.json").then((res) => res.json());
 const PopularToys = () => {
@@ -16,6 +17,14 @@ const PopularToys = () => {
         {toysData.map((toy) => (
           <SingleToyCard key={toy.toyId} toy={toy}></SingleToyCard>
         ))}
+      </div>
+      <div className="w-fit mx-auto">
+        <Link
+          to='/toys'
+          className="btn btn-primary btn-lg flex items-center gap-2 px-10 md:my-20"
+        >
+          View More
+        </Link>
       </div>
     </div>
   );
