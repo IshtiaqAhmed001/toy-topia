@@ -3,6 +3,9 @@ import Home from "../pages/Home/Home";
 import MainLayout from "../layouts/MainLayout/MainLayout";
 import AllToys from "../pages/AllToys/AllToys";
 import ToyDetails from "../pages/ToyDetails/ToyDetails";
+import AuthLayout from "../layouts/AuthLayout/AuthLayout";
+import Login from "../pages/Login/Login";
+import Register from "../pages/Register/Register";
 
 export const router = createBrowserRouter([
   {
@@ -14,6 +17,15 @@ export const router = createBrowserRouter([
       { path: "/toys/:id", 
         loader:()=>fetch('/toysData.json'),
         element: <ToyDetails></ToyDetails> },
+    ],
+  },
+  {
+    path: "/auth",
+    element: <AuthLayout></AuthLayout>,
+    children: [
+      { path: '/auth/login', Component: Login },
+      { path: "/auth/register", Component: Register },
+     
     ],
   },
 ]);
