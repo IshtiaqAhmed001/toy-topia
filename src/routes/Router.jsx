@@ -7,6 +7,7 @@ import AuthLayout from "../layouts/AuthLayout/AuthLayout";
 import Login from "../pages/Login/Login";
 import Register from "../pages/Register/Register";
 import About from "../pages/About/About";
+import PrivateRoute from "../providers/PrivateRoute";
 
 export const router = createBrowserRouter([
   {
@@ -19,11 +20,6 @@ export const router = createBrowserRouter([
         loader: () => fetch("/toysData.json"),
         Component: AllToys,
       },
-      {
-        path: "/toys/:id",
-        loader: () => fetch("/toysData.json"),
-        element: <ToyDetails></ToyDetails>,
-      },
       { path: "/about", Component: About },
     ],
   },
@@ -35,4 +31,13 @@ export const router = createBrowserRouter([
       { path: "/auth/register", Component: Register },
     ],
   },
+  {
+    path: "/toys/:id",
+    loader: () => fetch("/toysData.json"),
+    element: (
+      <PrivateRoute>
+        <ToyDetails></ToyDetails>
+      </PrivateRoute>
+    ),
+  }
 ]);

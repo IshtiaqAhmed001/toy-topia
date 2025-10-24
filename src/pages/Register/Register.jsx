@@ -1,19 +1,17 @@
 import React, { useContext } from "react";
 import { Link } from "react-router";
-import { AuthContext } from "../../contexts/AuthContext";
+import { AuthContext } from "../../providers/AuthProvider";
 
 const Register = () => {
-  const {user,setUser,createUser}=useContext(AuthContext);
+  const { user, setUser, createUser } = useContext(AuthContext);
   const handleRegister = (e) => {
-     e.preventDefault();
+    e.preventDefault();
 
-
-     const form = e.target;
-     const name = form.name.value;
-     const email = form.email.value;
-     const photo = form.photo.value;
-     const password = form.password.value;
-    //  console.log(name,email,photo, password);
+    const form = e.target;
+    const name = form.name.value;
+    const email = form.email.value;
+    const photo = form.photo.value;
+    const password = form.password.value;
     createUser(email, password)
       .then((result) => {
         setUser(result.user);
@@ -22,11 +20,9 @@ const Register = () => {
         const errorCode = error.code;
         const errorMessage = error.message;
 
-        alert(errorCode,errorMessage)
+        alert(errorCode, errorMessage);
         // ..
       });
-
-
   };
   return (
     <div className="w-11/12 mx-auto flex justify-center items-center">
@@ -69,7 +65,7 @@ const Register = () => {
             <div>
               <a className="link link-hover">Forgot password?</a>
             </div>
-          
+
             <button type="submit" className="btn btn-primary mt-7">
               Register
             </button>

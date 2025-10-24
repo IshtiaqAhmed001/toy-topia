@@ -1,9 +1,12 @@
 import React, { useContext } from "react";
-import { Link } from "react-router";
-import { AuthContext } from "../../contexts/AuthContext";
+import { Link, useLocation, useNavigate } from "react-router";
+import { AuthContext } from "../../providers/AuthProvider";
 
 const Login = () => {
-  const {signIn,user,setUser}=useContext(AuthContext);
+  const { signIn, user, setUser } = useContext(AuthContext);
+  const location = useLocation();
+  const navigate = useNavigate();
+  console.log('from Login page: ',location)
   const handleLogin = (e) => {
     e.preventDefault();
     const form = e.target;
@@ -13,14 +16,14 @@ const Login = () => {
     signIn(email, password)
       .then((result) => {
         setUser(result.user);
+        navigate(`${location.state}`)
+
       })
       .catch((error) => {
         const errorCode = error.code;
         const errorMessage = error.message;
-        alert(errorCode,errorMessage)
+        alert(errorCode, errorMessage);
       });
-
-
   };
 
   return (

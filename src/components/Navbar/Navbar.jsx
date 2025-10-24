@@ -1,10 +1,11 @@
 import React, { useContext } from "react";
 import { FaUser } from "react-icons/fa";
 import { Link, NavLink } from "react-router";
-import { AuthContext } from "../../contexts/AuthContext";
+import { AuthContext } from "../../providers/AuthProvider";
 
 const Navbar = () => {
-  const { user } = useContext(AuthContext);
+  const { user, logOut } = useContext(AuthContext);
+
   const links = (
     <>
       <li className="hover:bg-[#422ad5] hover:rounded-md hover:text-white">
@@ -18,6 +19,16 @@ const Navbar = () => {
       </li>
     </>
   );
+
+  const handleLogout = () => {
+    logOut()
+      .then(() => {
+        alert("User signed out successfully!");
+      })
+      .catch((error) => {
+        alert(error);
+      });
+  };
 
   return (
     <nav className="bg-base-100 shadow-sm">
@@ -58,7 +69,10 @@ const Navbar = () => {
         <div className="navbar-end">
           {user ? (
             <h5 className="flex items-center gap-2 font-semibold text-primary text-lg">
-              <span>{user.email}</span> <Link to='/'>Logout</Link>
+              <span>{user.email}</span>{" "}
+              <p onClick={handleLogout} className="cursor-pointer">
+                Logout
+              </p>
             </h5>
           ) : (
             <Link
