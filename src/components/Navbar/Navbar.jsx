@@ -17,6 +17,9 @@ const Navbar = () => {
       <li className="hover:bg-[#422ad5] hover:rounded-md hover:text-white">
         <NavLink to="/about">About</NavLink>
       </li>
+      <li className="hover:bg-[#422ad5] hover:rounded-md hover:text-white">
+        <NavLink to="/auth/profile">Profile</NavLink>
+      </li>
     </>
   );
 

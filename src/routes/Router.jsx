@@ -8,6 +8,8 @@ import Login from "../pages/Login/Login";
 import Register from "../pages/Register/Register";
 import About from "../pages/About/About";
 import PrivateRoute from "../providers/PrivateRoute";
+import MyProfile from "../pages/MyProfile/MyProfile";
+import Loading from "../components/Loading/Loading";
 
 export const router = createBrowserRouter([
   {
@@ -18,6 +20,7 @@ export const router = createBrowserRouter([
       {
         path: "/toys",
         loader: () => fetch("/toysData.json"),
+        hydrateFallbackElement: <Loading></Loading>,
         Component: AllToys,
       },
       { path: "/about", Component: About },
@@ -29,15 +32,24 @@ export const router = createBrowserRouter([
     children: [
       { path: "/auth/login", Component: Login },
       { path: "/auth/register", Component: Register },
+      {
+        path: "/auth/profile",
+        element: (
+          <PrivateRoute>
+            <MyProfile></MyProfile>
+          </PrivateRoute>
+        ),
+      },
     ],
   },
   {
     path: "/toys/:id",
     loader: () => fetch("/toysData.json"),
+    hydrateFallbackElement: <Loading></Loading>,
     element: (
       <PrivateRoute>
         <ToyDetails></ToyDetails>
       </PrivateRoute>
     ),
-  }
+  },
 ]);

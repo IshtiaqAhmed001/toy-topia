@@ -70,10 +70,6 @@ const Register = () => {
               className="input w-full mb-2"
               placeholder="Password"
             />
-            <div>
-              <a className="link link-hover">Forgot password?</a>
-            </div>
-
             <button type="submit" className="btn btn-primary mt-7">
               Register
             </button>
