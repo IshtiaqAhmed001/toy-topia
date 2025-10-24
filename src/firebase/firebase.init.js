@@ -5,12 +5,12 @@ import { initializeApp } from "firebase/app";
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyBKN-iRsd_o-NMrY78cuGqNahZ8llhXGZg",
-  authDomain: "toy-topia-55f87.firebaseapp.com",
-  projectId: "toy-topia-55f87",
-  storageBucket: "toy-topia-55f87.firebasestorage.app",
-  messagingSenderId: "831578916681",
-  appId: "1:831578916681:web:61d940c6481093b7f47c98",
+  apiKey: import.meta.env.VITE_apiKey, 
+  authDomain: import.meta.env.VITE_authDomain, 
+  projectId: import.meta.env.VITE_projectId, 
+  storageBucket: import.meta.env.VITE_storageBucket, 
+  messagingSenderId: import.meta.env.VITE_messagingSenderId, 
+  appId: import.meta.env.VITE_appId
 };
 
 // Initialize Firebase
