@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import { AuthContext } from "../../providers/AuthProvider";
 
 const Register = () => {
-  const { user, setUser, createUser } = useContext(AuthContext);
+  const { user, setUser, createUser, updateUser } = useContext(AuthContext);
   const handleRegister = (e) => {
     e.preventDefault();
 
@@ -14,7 +14,15 @@ const Register = () => {
     const password = form.password.value;
     createUser(email, password)
       .then((result) => {
-        setUser(result.user);
+        const user = result.user;
+        updateUser({ displayName: name, photoURL: photo })
+          .then(() => {
+            setUser({ ...user, displayName: name, photoURL: photo });
+          })
+          .catch((error) => {
+            alert(error);
+            setUser(user);
+          });
       })
       .catch((error) => {
         const errorCode = error.code;

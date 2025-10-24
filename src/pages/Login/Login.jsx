@@ -6,7 +6,6 @@ const Login = () => {
   const { signIn, user, setUser } = useContext(AuthContext);
   const location = useLocation();
   const navigate = useNavigate();
-  console.log('from Login page: ',location)
   const handleLogin = (e) => {
     e.preventDefault();
     const form = e.target;
@@ -16,8 +15,7 @@ const Login = () => {
     signIn(email, password)
       .then((result) => {
         setUser(result.user);
-        navigate(`${location.state}`)
-
+        navigate(`${location.state ? location.state : "/"}`);
       })
       .catch((error) => {
         const errorCode = error.code;

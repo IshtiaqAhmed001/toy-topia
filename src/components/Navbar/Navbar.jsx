@@ -69,7 +69,8 @@ const Navbar = () => {
         <div className="navbar-end">
           {user ? (
             <h5 className="flex items-center gap-2 font-semibold text-primary text-lg">
-              <span>{user.email}</span>{" "}
+              <img className="w-12 rounded-full" src={user.photoURL} alt="" />
+              {/* <span>{user.email}</span>{" "} */}
               <p onClick={handleLogout} className="cursor-pointer">
                 Logout
               </p>

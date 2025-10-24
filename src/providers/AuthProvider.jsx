@@ -6,6 +6,7 @@ import {
   onAuthStateChanged,
   signInWithEmailAndPassword,
   signOut,
+  updateProfile,
 } from "firebase/auth";
 
 export const auth = getAuth(app);
@@ -27,6 +28,10 @@ const AuthProvider = ({ children }) => {
     return signOut(auth);
   };
 
+  const updateUser = (updateData)=>{
+   return updateProfile(auth.currentUser,updateData);
+  }
+
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser);
@@ -40,6 +45,7 @@ const AuthProvider = ({ children }) => {
     user,
     setUser,
     createUser,
+    updateUser,
     signIn,
     logOut,
   };
