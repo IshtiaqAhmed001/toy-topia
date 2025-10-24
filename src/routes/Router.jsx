@@ -11,6 +11,7 @@ import PrivateRoute from "../providers/PrivateRoute";
 import MyProfile from "../pages/MyProfile/MyProfile";
 import Loading from "../components/Loading/Loading";
 import ErrorPage from "../pages/ErrorPage/ErrorPage";
+import ExclusiveOffers from "../pages/ExclusiveOffers/ExclusiveOffers";
 
 export const router = createBrowserRouter([
   {
@@ -53,6 +54,15 @@ export const router = createBrowserRouter([
     element: (
       <PrivateRoute>
         <ToyDetails></ToyDetails>
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/offers",
+    errorElement:<ErrorPage></ErrorPage>,
+    element: (
+      <PrivateRoute>
+        <ExclusiveOffers></ExclusiveOffers>
       </PrivateRoute>
     ),
   },
