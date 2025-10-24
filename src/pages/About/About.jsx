@@ -3,6 +3,7 @@ import { FaStar, FaGift, FaSmile, FaGlobe } from "react-icons/fa";
 
 
 const About = () => {
+  document.title = "ToyTopia | About";
     return (
       <div className="w-11/12 mx-auto py-12 space-y-16">
        

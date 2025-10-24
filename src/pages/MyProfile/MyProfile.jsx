@@ -7,6 +7,8 @@ const MyProfile = () => {
   const [photo, setPhoto] = useState(user?.photoURL || "");
   const [message, setMessage] = useState("");
 
+  document.title = "ToyTopia | Profile";
+  
   const handleUpdate = (e) => {
     e.preventDefault();
 

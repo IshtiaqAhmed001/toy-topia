@@ -6,6 +6,7 @@ import Testimonials from "../../components/Testimonials/Testimonials";
 import { AuthContext } from "../../providers/AuthProvider";
 
 const Home = () => {
+  document.title="ToyTopia | Home"
   return (
     <div className="bg-gray-50">
       <Slider></Slider>

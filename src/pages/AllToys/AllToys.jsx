@@ -3,6 +3,7 @@ import { useLoaderData } from "react-router";
 import SingleToyCard from "../../components/SingleToyCard/SingleToyCard";
 
 const AllToys = () => {
+  document.title = "ToyTopia | Explore Toys";
   const toysData = useLoaderData();
   return (
     <div className="w-11/12 mx-auto">

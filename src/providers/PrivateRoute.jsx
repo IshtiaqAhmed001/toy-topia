@@ -8,6 +8,7 @@ const PrivateRoute = ({ children }) => {
   const { user ,loading} = useContext(AuthContext);
 
   if(loading){
+    document.title ="Loading..."
     return <Loading></Loading>
   }
 
