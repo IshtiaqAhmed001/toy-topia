@@ -2,7 +2,7 @@ import React from "react";
 
 const Slider = () => {
   return (
-    <div className="carousel w-full aspect-[21/9]">
+    <div className="carousel w-full h-[400px]  md:h-[550px]">
       <div id="slide1" className="carousel-item relative w-full">
         <img
           src="https://i.ibb.co/PGQ9mQHX/artem-beliaikin-Qt-Mw-Tw0-Qq-A0-unsplash.jpg"

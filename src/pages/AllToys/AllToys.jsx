@@ -4,7 +4,6 @@ import SingleToyCard from "../../components/SingleToyCard/SingleToyCard";
 
 const AllToys = () => {
   const toysData = useLoaderData();
-  console.log(toysData)
   return (
     <div className="w-11/12 mx-auto">
       <h1 className="font-semibold text-4xl text-center  text-primary my-10">

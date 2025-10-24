@@ -3,6 +3,7 @@ import Slider from "../../components/Slider/Slider";
 import PopularToys from "../../components/PopularToys/PopularToys";
 import ShopBenefits from "../../components/ShopBenefits/ShopBenefits";
 import Testimonials from "../../components/Testimonials/Testimonials";
+import { AuthContext } from "../../contexts/AuthContext";
 
 const Home = () => {
   return (
