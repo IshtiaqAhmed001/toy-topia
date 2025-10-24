@@ -10,11 +10,13 @@ import About from "../pages/About/About";
 import PrivateRoute from "../providers/PrivateRoute";
 import MyProfile from "../pages/MyProfile/MyProfile";
 import Loading from "../components/Loading/Loading";
+import ErrorPage from "../pages/ErrorPage/ErrorPage";
 
 export const router = createBrowserRouter([
   {
     path: "/",
     element: <MainLayout></MainLayout>,
+    errorElement: <ErrorPage></ErrorPage>,
     children: [
       { index: true, Component: Home },
       {
@@ -29,11 +31,13 @@ export const router = createBrowserRouter([
   {
     path: "/auth",
     element: <AuthLayout></AuthLayout>,
+    errorElement: <ErrorPage></ErrorPage>,
     children: [
       { path: "/auth/login", Component: Login },
       { path: "/auth/register", Component: Register },
       {
         path: "/auth/profile",
+        errorElement: <ErrorPage></ErrorPage>,
         element: (
           <PrivateRoute>
             <MyProfile></MyProfile>
