@@ -13,6 +13,9 @@ const Register = () => {
     useContext(AuthContext);
   const location = useLocation();
   const navigate = useNavigate();
+
+  const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z]).{6,}$/;
+
   const handleRegister = (e) => {
     e.preventDefault();
 
@@ -21,13 +24,21 @@ const Register = () => {
     const email = form.email.value;
     const photo = form.photo.value;
     const password = form.password.value;
+
+    if (!passwordRegex.test(password)) {
+      toast.error(
+        "Password must be at least 6 characters and contain both uppercase and lowercase letters."
+      );
+      return;
+    }
+
     createUser(email, password)
       .then((result) => {
         const user = result.user;
         updateUser({ displayName: name, photoURL: photo })
           .then(() => {
             setUser({ ...user, displayName: name, photoURL: photo });
-             toast.success('Registration successful!')
+            toast.success("Registration successful!");
             navigate(`${location.state ? location.state : "/"}`);
           })
           .catch((error) => {
