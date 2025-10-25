@@ -1,14 +1,17 @@
-import React, { useContext } from "react";
+import React, { useContext, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import { AuthContext } from "../../providers/AuthProvider";
 import { FcGoogle } from "react-icons/fc";
+import { FaEye, FaEyeSlash } from "react-icons/fa";
+import { VscEye } from "react-icons/vsc";
 
 const Register = () => {
-    document.title = "ToyTopia | Register";
+  document.title = "ToyTopia | Register";
+  const [showPassword, setShowPassword] = useState(false);
   const { user, setUser, createUser, updateUser, signInWithGoogle } =
     useContext(AuthContext);
-    const location = useLocation();
-    const navigate = useNavigate();
+  const location = useLocation();
+  const navigate = useNavigate();
   const handleRegister = (e) => {
     e.preventDefault();
 
@@ -23,12 +26,12 @@ const Register = () => {
         updateUser({ displayName: name, photoURL: photo })
           .then(() => {
             setUser({ ...user, displayName: name, photoURL: photo });
-               navigate(`${location.state ? location.state : "/"}`);
+            navigate(`${location.state ? location.state : "/"}`);
           })
           .catch((error) => {
             alert(error);
             setUser(user);
-               navigate(`${location.state ? location.state : "/"}`);
+            navigate(`${location.state ? location.state : "/"}`);
           });
       })
       .catch((error) => {
@@ -39,7 +42,6 @@ const Register = () => {
         // ..
       });
   };
-
 
   const handleLoginWithGoogle = () => {
     signInWithGoogle()
@@ -86,12 +88,25 @@ const Register = () => {
             />
 
             <label className="label text-lg">Password</label>
-            <input
-              name="password"
-              type="password"
-              className="input w-full mb-2"
-              placeholder="Password"
-            />
+            <div className="relative">
+              <input
+                name="password"
+                type={showPassword ? "text" : "password"}
+                className="input w-full mb-2 pr-10"
+                placeholder="Password"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute top-3 right-3 flex items-center text-gray-500"
+              >
+                {showPassword ? (
+                  <FaEyeSlash className="text-lg" />
+                ) : (
+                  <VscEye className="text-lg" />
+                )}
+              </button>
+            </div>
             <button type="submit" className="btn btn-primary mt-7">
               Register
             </button>
