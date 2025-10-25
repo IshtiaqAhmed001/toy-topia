@@ -1,5 +1,6 @@
 import React, { useContext, useState } from "react";
 import { AuthContext } from "../../providers/AuthProvider";
+import { toast } from "react-toastify";
 
 const MyProfile = () => {
   const { user, updateUser, setUser } = useContext(AuthContext);
@@ -22,7 +23,7 @@ const MyProfile = () => {
         setMessage("Profile updated successfully!");
       })
       .catch((error) => {
-        console.error(error);
+        toast.error(error);
         setMessage("Failed to update profile.");
       });
   };
