@@ -111,6 +111,7 @@ const Navbar = () => {
                 className="w-10 md:w-12 rounded-full border-2 border-primary"
                 src={user.photoURL}
                 alt="User"
+                title={user?.displayName || user?.email}
               />
               <button
                 onClick={handleLogout}
