@@ -61,7 +61,12 @@ const Login = () => {
               placeholder="Password"
             />
             <div>
-              <a className="link link-hover">Forgot password?</a>
+              <Link
+                className="link link-hover underline"
+                to="/auth/resetPassword"
+              >
+                Forgot password?
+              </Link>
             </div>
             <button type="submit" className="btn btn-primary mt-7">
               Login

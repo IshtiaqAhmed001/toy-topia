@@ -12,6 +12,7 @@ import MyProfile from "../pages/MyProfile/MyProfile";
 import Loading from "../components/Loading/Loading";
 import ErrorPage from "../pages/ErrorPage/ErrorPage";
 import ExclusiveOffers from "../pages/ExclusiveOffers/ExclusiveOffers";
+import ForgotPassword from "../pages/ForgotPassword/ForgotPassword";
 
 export const router = createBrowserRouter([
   {
@@ -36,6 +37,7 @@ export const router = createBrowserRouter([
     children: [
       { path: "/auth/login", Component: Login },
       { path: "/auth/register", Component: Register },
+      { path: "/auth/resetPassword", Component: ForgotPassword },
       {
         path: "/auth/profile",
         errorElement: <ErrorPage></ErrorPage>,

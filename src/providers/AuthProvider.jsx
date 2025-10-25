@@ -9,6 +9,7 @@ import {
   GoogleAuthProvider,
   signOut,
   updateProfile,
+  sendPasswordResetEmail,
 } from "firebase/auth";
 
 export const auth = getAuth(app);
@@ -40,6 +41,10 @@ const AuthProvider = ({ children }) => {
    return updateProfile(auth.currentUser,updateData);
   }
 
+  const resetPassword =(email)=>{
+    return sendPasswordResetEmail(auth,email);
+  }
+
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser);
@@ -58,7 +63,8 @@ const AuthProvider = ({ children }) => {
     signIn,
     logOut,
     loading,
-    signInWithGoogle
+    signInWithGoogle,
+    resetPassword
   };
 
   return <AuthContext value={authData}>{children}</AuthContext>;

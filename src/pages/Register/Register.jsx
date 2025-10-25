@@ -23,10 +23,12 @@ const Register = () => {
         updateUser({ displayName: name, photoURL: photo })
           .then(() => {
             setUser({ ...user, displayName: name, photoURL: photo });
+               navigate(`${location.state ? location.state : "/"}`);
           })
           .catch((error) => {
             alert(error);
             setUser(user);
+               navigate(`${location.state ? location.state : "/"}`);
           });
       })
       .catch((error) => {
