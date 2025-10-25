@@ -1,6 +1,7 @@
 import React, { useContext } from "react";
 import { Link } from "react-router";
 import { AuthContext } from "../../providers/AuthProvider";
+import { toast } from "react-toastify";
 
 const ForgotPassword = () => {
   document.title = "ToyTopia | Reset Password";
@@ -12,13 +13,13 @@ const ForgotPassword = () => {
 
     resetPassword(email)
       .then(() => {
-        alert(`A password reset link has been sent to ${email}`);
+        toast.success(`A password reset link has been sent to ${email}`);
       })
       .catch((error) => {
         const errorCode = error.code;
         const errorMessage = error.message;
 
-        alert(errorCode, errorMessage);
+        toast.error(errorCode, errorMessage);
       });
   };
 

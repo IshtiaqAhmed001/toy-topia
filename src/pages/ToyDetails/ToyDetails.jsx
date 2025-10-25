@@ -9,6 +9,7 @@ import {
 } from "react-icons/fa";
 import Navbar from "../../components/Navbar/Navbar";
 import Footer from "../../components/Footer/Footer";
+import { toast } from "react-toastify";
 
 const ToyDetails = () => {
   document.title = "ToyTopia | Details";
@@ -42,7 +43,7 @@ const ToyDetails = () => {
   const handleTryNow = (e) => {
    e.preventDefault();
    const name = e.target.name.value;
-   alert(`Thank you, ${name}! Your request has been submitted.`);
+   toast.success(`Thank you, ${name}! Your request has been submitted.`);
    e.target.reset();
   };
 
@@ -113,7 +114,7 @@ const ToyDetails = () => {
           </div>
         </div>
 
-        {/* Try Now Form */}
+       
         <div className="max-w-6xl mx-auto bg-primary text-white p-10 rounded-2xl shadow-xl text-center space-y-6 md:my-20">
           <h2 className="text-3xl font-bold">Try This Toy Now!</h2>
           <p className="text-white/80">
@@ -122,7 +123,7 @@ const ToyDetails = () => {
           </p>
 
           <form
-            className="flex flex-col md:flex-row gap-4 justify-center items-center"
+            className="flex flex-col md:flex-row gap-4 justify-center items-center text-primary"
             onSubmit={handleTryNow}
           >
             <input

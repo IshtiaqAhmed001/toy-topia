@@ -4,6 +4,7 @@ import { AuthContext } from "../../providers/AuthProvider";
 import { FcGoogle } from "react-icons/fc";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 import { VscEye } from "react-icons/vsc";
+import { toast } from "react-toastify";
 
 const Register = () => {
   document.title = "ToyTopia | Register";
@@ -26,10 +27,11 @@ const Register = () => {
         updateUser({ displayName: name, photoURL: photo })
           .then(() => {
             setUser({ ...user, displayName: name, photoURL: photo });
+             toast.success('Registration successful!')
             navigate(`${location.state ? location.state : "/"}`);
           })
           .catch((error) => {
-            alert(error);
+            toast.error(error);
             setUser(user);
             navigate(`${location.state ? location.state : "/"}`);
           });
@@ -38,7 +40,7 @@ const Register = () => {
         const errorCode = error.code;
         const errorMessage = error.message;
 
-        alert(errorCode, errorMessage);
+        toast.error(errorCode, errorMessage);
         // ..
       });
   };
@@ -52,7 +54,7 @@ const Register = () => {
       .catch((error) => {
         const errorCode = error.code;
         const errorMessage = error.message;
-        alert(errorCode, errorMessage);
+        toast.error(errorCode, errorMessage);
       });
   };
 

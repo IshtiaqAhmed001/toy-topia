@@ -2,6 +2,7 @@ import React, { useContext } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import { AuthContext } from "../../providers/AuthProvider";
 import { FcGoogle } from "react-icons/fc";
+import { toast } from "react-toastify";
 
 const Login = () => {
   document.title = "ToyTopia | Login";
@@ -17,24 +18,26 @@ const Login = () => {
     signIn(email, password)
       .then((result) => {
         setUser(result.user);
+        toast.success('Login successful!')
         navigate(`${location.state ? location.state : "/"}`);
       })
       .catch((error) => {
         const errorCode = error.code;
         const errorMessage = error.message;
-        alert(errorCode, errorMessage);
+        toast.error(errorCode, errorMessage);
       });
   };
   const handleLoginWithGoogle = () => {
     signInWithGoogle()
       .then((result) => {
         setUser(result.user);
+         toast.success("Login successful!");
         navigate(`${location.state ? location.state : "/"}`);
       })
       .catch((error) => {
         const errorCode = error.code;
         const errorMessage = error.message;
-        alert(errorCode, errorMessage);
+        toast.error(errorCode, errorMessage);
       });
   };
 
