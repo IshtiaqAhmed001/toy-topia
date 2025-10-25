@@ -1,9 +1,14 @@
 import React, { useContext } from "react";
-import { Link } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import { AuthContext } from "../../providers/AuthProvider";
+import { FcGoogle } from "react-icons/fc";
 
 const Register = () => {
-  const { user, setUser, createUser, updateUser } = useContext(AuthContext);
+    document.title = "ToyTopia | Register";
+  const { user, setUser, createUser, updateUser, signInWithGoogle } =
+    useContext(AuthContext);
+    const location = useLocation();
+    const navigate = useNavigate();
   const handleRegister = (e) => {
     e.preventDefault();
 
@@ -32,6 +37,21 @@ const Register = () => {
         // ..
       });
   };
+
+
+  const handleLoginWithGoogle = () => {
+    signInWithGoogle()
+      .then((result) => {
+        setUser(result.user);
+        navigate(`${location.state ? location.state : "/"}`);
+      })
+      .catch((error) => {
+        const errorCode = error.code;
+        const errorMessage = error.message;
+        alert(errorCode, errorMessage);
+      });
+  };
+
   return (
     <div className="w-11/12 mx-auto flex justify-center items-center">
       <div className="card bg-base-100 w-full max-w-md shrink-0 shadow-2xl my-20">
@@ -73,6 +93,21 @@ const Register = () => {
             <button type="submit" className="btn btn-primary mt-7">
               Register
             </button>
+            <div className="flex items-center my-4">
+              <div className="flex-1 border-t border-gray-300"></div>
+              <span className="px-3 text-gray-500 text-sm">OR</span>
+              <div className="flex-1 border-t border-gray-300"></div>
+            </div>
+
+            <div className="flex justify-center">
+              <button
+                onClick={handleLoginWithGoogle}
+                className="flex items-center justify-center gap-3 w-full btn bg-white border border-gray-300 hover:bg-gray-100 text-gray-700 shadow-sm transition-all"
+              >
+                <FcGoogle className="text-2xl" />
+                <span className="text-lg font-medium">Sign up with Google</span>
+              </button>
+            </div>
           </fieldset>
           <p>
             Already have an account?{" "}

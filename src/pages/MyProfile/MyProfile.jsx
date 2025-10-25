@@ -77,7 +77,7 @@ const MyProfile = () => {
               type="email"
               name="email"
               defaultValue={user?.email}
-              readOnly
+              disabled
               className="input w-full bg-gray-100"
             />
           </div>

@@ -5,11 +5,14 @@ import {
   getAuth,
   onAuthStateChanged,
   signInWithEmailAndPassword,
+  signInWithPopup,
+  GoogleAuthProvider,
   signOut,
   updateProfile,
 } from "firebase/auth";
 
 export const auth = getAuth(app);
+const googleProvider = new GoogleAuthProvider();
 
 export const AuthContext = createContext();
 
@@ -24,6 +27,10 @@ const AuthProvider = ({ children }) => {
   const signIn = (email, password) => {
     return signInWithEmailAndPassword(auth, email, password);
   };
+
+  const signInWithGoogle =()=>{
+   return signInWithPopup(auth,googleProvider);
+  }
 
   const logOut = () => {
     return signOut(auth);
@@ -50,7 +57,8 @@ const AuthProvider = ({ children }) => {
     updateUser,
     signIn,
     logOut,
-    loading
+    loading,
+    signInWithGoogle
   };
 
   return <AuthContext value={authData}>{children}</AuthContext>;
