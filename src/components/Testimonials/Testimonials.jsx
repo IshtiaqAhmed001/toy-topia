@@ -1,5 +1,9 @@
 import React from "react";
+import "swiper/css";
+import "swiper/css/pagination";
 import { FaStar } from "react-icons/fa";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay, Pagination } from "swiper/modules";
 
 const testimonialData = [
   {
@@ -38,43 +42,33 @@ const Testimonials = () => {
         What Our Customers Say
       </h1>
 
-      <div className="carousel w-full">
+      <Swiper
+        modules={[Autoplay, Pagination]}
+        spaceBetween={30}
+        slidesPerView={1}
+        autoplay={{ delay: 4000 }}
+        loop={true}
+        pagination={{ clickable: true }}
+      >
         {testimonialData.map((t) => (
-          <div
-            key={t.id}
-            id={`testimonial${t.id}`}
-            className="carousel-item w-full flex justify-center"
-          >
-            <div className="w-full bg-white p-8 rounded-lg shadow-lg text-center">
+          <SwiperSlide key={t.id}>
+            <div className="w-full md:w-2/3 lg:w-1/2 mx-auto bg-white p-8 rounded-lg shadow-lg text-center">
               <img
                 src={t.avatar}
                 alt={t.name}
                 className="w-20 h-20 rounded-full mx-auto mb-2"
               />
-
-              <p className="font-semibold">{t.name}</p>
-      
+              <p className="font-semibold text-lg">{t.name}</p>
               <div className="flex justify-center mb-4">
-                <FaStar className="text-yellow-400" />
-                <FaStar className="text-yellow-400" />
-                <FaStar className="text-yellow-400" />
-                <FaStar className="text-yellow-400" />
-                <FaStar className="text-yellow-400" />
+                {[...Array(5)].map((_, i) => (
+                  <FaStar key={i} className="text-yellow-400" />
+                ))}
               </div>
-
-              <p className="text-gray-700 mb-4">{t.feedback}</p>
+              <p className="text-gray-700">{t.feedback}</p>
             </div>
-          </div>
+          </SwiperSlide>
         ))}
-      </div>
-
-      <div className="flex w-full justify-center gap-2 py-4">
-        {testimonialData.map((t) => (
-          <a key={t.id} href={`#testimonial${t.id}`} className="btn btn-xs">
-            {t.id}
-          </a>
-        ))}
-      </div>
+      </Swiper>
     </section>
   );
 };

@@ -26,7 +26,7 @@ const ShopBenefits = () => {
   ];
 
   return (
-    <section className="py-12">
+    <section className="py-8">
       <h2 className="text-3xl font-semibold text-primary text-center mb-8">
         Why Shop With Us?
       </h2>

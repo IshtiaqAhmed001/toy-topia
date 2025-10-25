@@ -11,8 +11,8 @@ const Home = () => {
     <div className="bg-gray-50">
       <Slider></Slider>
       <PopularToys></PopularToys>
-      <Testimonials></Testimonials>
       <ShopBenefits></ShopBenefits>
+      <Testimonials></Testimonials>
     </div>
   );
 };
